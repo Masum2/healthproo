@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoute.js";
 import categoryRoutes from './routes/categoryRoutes.js'
 import productRoutes from './routes/productRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
+import reviewRoutes from './routes/reviewRoutes.js'
 import formidable from "express-formidable";
 import cors from "cors";
 //configure env
@@ -35,7 +36,8 @@ app.use("/api/v1/category",categoryRoutes);
 app.use("/api/v1/product",productRoutes);
 // routes for order
 app.use("/api/v1/order",orderRoutes);
-
+// Routes
+app.use("/api/v1/reviews", reviewRoutes);
 
 
 

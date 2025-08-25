@@ -3,13 +3,27 @@ import userModels from "../models/userModels.js";
 
 export const createOrderController = async (req, res) => {
   try {
-    const { cart, address, paymentMethod } = req.body;
+    const {
+      cart,
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      city,
+      postalCode,
+      district,
+      paymentMethod,
+    } = req.body;
+
     if (!cart || cart.length === 0) {
       return res.status(400).send({ success: false, error: "Cart is empty" });
     }
-    if (!address) {
-      return res.status(400).send({ success: false, error: "Address is required" });
+
+    if (!firstName || !lastName || !email || !phone || !address || !city || !postalCode || !district) {
+      return res.status(400).send({ success: false, error: "All fields are required" });
     }
+
     if (!paymentMethod) {
       return res.status(400).send({ success: false, error: "Payment method is required" });
     }
@@ -26,7 +40,16 @@ export const createOrderController = async (req, res) => {
         quantity: item.quantity || 1,
       })),
       buyer: req.user._id,
-      address,
+      shippingInfo: {
+        firstName,
+        lastName,
+        email,
+        phone,
+        address,
+        city,
+        postalCode,
+        district,
+      },
       paymentMethod,
       totalAmount,
     });

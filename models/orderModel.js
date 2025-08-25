@@ -1,3 +1,4 @@
+// models/orderModel.js
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
@@ -6,7 +7,7 @@ const orderSchema = new mongoose.Schema(
       {
         product: {
           type: mongoose.ObjectId,
-          ref: "Products",
+          ref: "Product",
           required: true,
         },
         quantity: { type: Number, required: true },
@@ -14,12 +15,18 @@ const orderSchema = new mongoose.Schema(
     ],
     buyer: {
       type: mongoose.ObjectId,
-      ref: "users", // assuming you already have a User model
+      ref: "users",
       required: true,
     },
-    address: {
-      type: String,
-      required: true,
+    shippingInfo: {
+      firstName: { type: String, required: true },
+      lastName: { type: String, required: true },
+      email: { type: String, required: true },
+      phone: { type: String, required: true },
+      address: { type: String, required: true },
+      city: { type: String, required: true },
+      postalCode: { type: String, required: true },
+      district: { type: String, required: true },
     },
     paymentMethod: {
       type: String,
